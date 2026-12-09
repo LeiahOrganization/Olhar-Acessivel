@@ -70,7 +70,7 @@ export function aplicarAparencia() {
     );
   }
   const cor = document.querySelector('meta[name="theme-color"]');
-  if (cor) cor.content = tema === "escuro" ? "#0e1512" : "#0f7b3e";
+  if (cor) cor.content = tema === "escuro" ? "#1c1d1a" : "#134e5e";
 }
 
 export const CATEGORIAS = [
