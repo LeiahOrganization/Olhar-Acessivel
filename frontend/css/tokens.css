@@ -2,90 +2,93 @@
    OLHAR ACESSIVEL — paleta do projeto.
    Ajuste aqui e o aplicativo inteiro muda.
 
-   IFCE ....: verde institucional (identidade do Instituto Federal)
-   LEIAH ...: azul-petroleo do laboratorio (cor de acento)
-
-   Todos os pares texto/fundo usados na interface foram conferidos
-   para contraste minimo 4.5:1 (WCAG 2.1 AA) nos dois temas.
+   Teal #134e5e ... cor principal (botoes, marcacao ativa)
+   Azul marinho #040c33 . destaque (resultado, botao de voz)
+   Grafite #1c1d1a . fundo do tema escuro
+   Marinho #0c2333 . topo do aplicativo
    ============================================================ */
 
 :root {
-  /* ---------- MARCA ---------- */
-  --ifce-verde:        #0f7b3e;
-  --ifce-verde-escuro: #0a5b2d;
-  --ifce-verde-claro:  #2fa05e;
-  --leiah-azul:        #0f5f74;
-  --leiah-azul-claro:  #17849f;
-  --leiah-ciano:       #35c2c9;
+  --ifce-verde:           #134e5e;
+  --ifce-verde-escuro:    #134e5e;
+  --ifce-verde-claro:     #2a8b9e;
+  --leiah-azul:           #0c2333;
+  --leiah-azul-claro:     #1b6b7d;
+  --leiah-ciano:          #7dd3e0;
+  --leiah-azul-marinho:   #040c33;
 
-  /* ---------- SUPERFICIES (tema claro) ---------- */
-  --bg:            #f4f7f5;
+  --bg:            #f4f7f8;
   --surface:       #ffffff;
-  --surface-2:     #eef3ef;
-  --surface-3:     #e2eae4;
-  --border:        #d3ddd6;
-  --border-forte:  #b6c5bb;
+  --surface-2:     #e8f1f3;
+  --surface-3:     #dbe8eb;
+  --border:        #c5d6db;
+  --border-forte:  #6f8a94;
 
-  /* ---------- TEXTO ---------- */
-  --texto:           #14231a;
-  --texto-suave:     #41564a;
-  --texto-fraco:     #5e7368;
+  --texto:           #10222a;
+  --texto-suave:     #3d5560;
+  --texto-fraco:     #4f6a75;
   --texto-invertido: #ffffff;
+  --destaque-texto:  #134e5e;
 
-  /* ---------- SEMANTICAS ---------- */
-  --primaria:       var(--ifce-verde);
-  --primaria-hover: var(--ifce-verde-escuro);
-  --acento:         var(--leiah-azul);
-  --acento-hover:   var(--leiah-azul-claro);
+  --primaria:       #134e5e;
+  --primaria-hover: #0a2c37;
+  --acento:         #8a105b;
+  --acento-hover:   #a8146f;
   --sucesso:        #1a7f4b;
   --alerta:         #8a5600;
   --erro:           #b3261e;
-  --foco:           #0a5b2d;
+  --foco:           #8a105b;
 
-  /* ---------- FORMA ---------- */
+  --brilho:              rgba(19, 78, 94, .10);
+  --brilho-azul-marinho: rgba(4, 12, 51, .10);
+
   --raio-p: 10px;
   --raio-m: 16px;
   --raio-g: 24px;
   --raio-full: 999px;
-  --sombra-1: 0 1px 2px rgba(16, 40, 26, .07);
-  --sombra-2: 0 4px 14px rgba(16, 40, 26, .10);
-  --sombra-3: 0 12px 32px rgba(16, 40, 26, .16);
+  --sombra-1: 0 1px 2px rgba(12, 35, 51, .08);
+  --sombra-2: 0 4px 14px rgba(12, 35, 51, .12);
+  --sombra-3: 0 12px 32px rgba(12, 35, 51, .18);
 
-  /* ---------- TIPOGRAFIA ---------- */
   --fonte: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --fonte-titulo: "Montserrat", "Inter", system-ui, sans-serif;
+  --fonte-serif: "Lora", Georgia, serif;
   --fonte-mono: "SFMono-Regular", "JetBrains Mono", Consolas, monospace;
 
-  /* ---------- LAYOUT ---------- */
-  --largura-app: 560px;      /* o app e de celular; no desktop fica centralizado */
-  --barra-h: 68px;           /* barra de navegacao inferior */
-  --alvo-min: 48px;          /* alvo de toque minimo (WCAG 2.5.5) */
+  --largura-app: 560px;
+  --barra-h: 68px;
+  --alvo-min: 48px;
 }
 
 /* ---------- TEMA ESCURO ---------- */
 :root[data-tema="escuro"] {
-  --bg:           #0e1512;
-  --surface:      #16201b;
-  --surface-2:    #1d2a23;
-  --surface-3:    #26362d;
-  --border:       #2c3d34;
-  --border-forte: #445a4c;
+  --bg:           #1c1d1a;
+  --surface:      #252622;
+  --surface-2:    #2d2f2a;
+  --surface-3:    #181916;
+  --border:       #3a3d37;
+  --border-forte: #7c8590;
 
-  --texto:        #e7f0ea;
-  --texto-suave:  #b3c6ba;
-  --texto-fraco:  #8ba295;
+  --texto:          #f3f4f6;
+  --texto-suave:    #cbd5e1;
+  --texto-fraco:    #9ca3af;
+  --destaque-texto: #7dd3e0;
 
-  --primaria:       #3fb573;
-  --primaria-hover: #59c98a;
-  --acento:         #2ea3bf;
-  --acento-hover:   #48bcd6;
+  --primaria:       #1b6b7d;
+  --primaria-hover: #237a8d;
+  --acento:         #a8146f;
+  --acento-hover:   #7dd3e0;
   --sucesso:        #46c286;
   --alerta:         #e0a437;
-  --erro:           #f2857c;
-  --foco:           #7fe3b5;
+  --erro:           #ff8f85;
+  --foco:           #5eead4;
 
-  --sombra-1: 0 1px 2px rgba(0, 0, 0, .35);
-  --sombra-2: 0 4px 14px rgba(0, 0, 0, .42);
-  --sombra-3: 0 12px 32px rgba(0, 0, 0, .55);
+  --brilho:              rgba(19, 78, 94, .45);
+  --brilho-azul-marinho: rgba(6, 18, 77, 0.1);
+
+  --sombra-1: 0 1px 2px rgba(0, 0, 0, .40);
+  --sombra-2: 0 4px 14px rgba(0, 0, 0, .50);
+  --sombra-3: 0.06em 0.75em 1.5em rgba(0, 0, 0, .70);
 }
 
 /* ---------- ALTO CONTRASTE (preferencia do usuario, no ajuste) ---------- */
@@ -99,11 +102,14 @@
   --texto:       #ffffff;
   --texto-suave: #f0f0f0;
   --texto-fraco: #d8d8d8;
-  --primaria:      #ffe500;
-  --primaria-hover:#fff45c;
-  --acento:        #00e5ff;
-  --acento-hover:  #7df3ff;
   --texto-invertido: #000000;
-  --foco:          #ffe500;
+  --destaque-texto:  #ffe500;
+  --primaria:        #ffe500;
+  --primaria-hover:  #fff45c;
+  --acento:          #00e5ff;
+  --acento-hover:    #7df3ff;
+  --foco:            #00e5ff;
+  --brilho:              transparent;
+  --brilho-azul-marinho: transparent;
   --sombra-1: none; --sombra-2: none; --sombra-3: none;
 }
