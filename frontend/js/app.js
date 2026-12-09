@@ -13,10 +13,28 @@ import {
   dataLegivel, segundos, aplicarAparencia, CATEGORIAS, rotuloCategoria,
 } from "./ui.js";
 
+function erroLogin(mensagem) {
+  let caixa = document.getElementById("erro-login");
+  if (!caixa) {
+    caixa = document.createElement("p");
+    caixa.id = "erro-login";
+    caixa.className = "aviso";
+    caixa.setAttribute("role", "alert");
+    $("#form-login")?.appendChild(caixa);
+  }
+  caixa.textContent = mensagem;
+  caixa.hidden = !mensagem;
+  if (mensagem) anunciar(`Erro. ${mensagem}`);
+}
+
+
+// Senha padrão de acesso ao aplicativo
+const SENHA_PADRAO = "ifce";
+
 const estado = {
   temServidor: false,
   saudeServidor: null,
-  atual: null,          // última descrição gerada
+  atual: null,
   ocupado: false,
   filtroBanco: "",
 };
@@ -696,10 +714,18 @@ function ligarEventos() {
     const senha = $("#login-senha")?.value.trim();
 
     if (!usuario || !senha) {
-      mostrarErro("Preencha o usuário e a senha.");
+      erroLogin("Preencha o usuário e a senha.");
       return;
     }
 
+    if (senha.toLowerCase() !== SENHA_PADRAO) {
+      erroLogin("Senha incorreta. Tente novamente ou peça ajuda a um tutor ou monitor.");
+      const campoSenha = $("#login-senha");
+      if (campoSenha) { campoSenha.value = ""; campoSenha.focus(); }
+      return;
+    }
+
+    erroLogin("");
     limparErro();
     salvar({ usuarioLogado: true, nomeUsuario: usuario });
     config.usuarioLogado = true;
@@ -787,7 +813,6 @@ function ligarEventos() {
         anunciar("Compartilhamento indisponível. A descrição foi copiada.");
       }
     } catch {
-      /* cancelado */
     }
   });
 
